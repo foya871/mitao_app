@@ -1,0 +1,41 @@
+/*
+ * @Author: ziqi jhzq12345678
+ * @Date: 2024-08-27 16:29:07
+ * @LastEditors: ziqi jhzq12345678
+ * @LastEditTime: 2024-08-27 19:11:02
+ * @FilePath: /mitao_app/lib/src/model/tag/tags_model.dart
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
+import 'package:json2dart_safe/json2dart.dart';
+
+class TagsModel {
+  int? classifyId;
+  int? tagsId;
+  String? tagsTitle;
+  int? sortNum;
+
+  TagsModel({
+    this.classifyId,
+    this.tagsId,
+    this.tagsTitle,
+    this.sortNum,
+  });
+
+  Map<String, dynamic> toJson() {
+    return Map<String, dynamic>()
+      ..put('classifyId', this.classifyId)
+      ..put('tagsId', this.tagsId)
+      ..put('tagsTitle', this.tagsTitle)
+      ..put('sortNum', this.sortNum);
+  }
+
+  TagsModel.fromJson(Map<String, dynamic> json) {
+    this.classifyId = json.asInt('classifyId');
+    this.tagsId = json.asInt('tagsId');
+    this.tagsTitle = json.asString('tagsTitle');
+    this.sortNum = json.asInt('sortNum');
+  }
+
+  static TagsModel toBean(Map<String, dynamic> json) =>
+      TagsModel.fromJson(json);
+}
